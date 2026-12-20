@@ -43,4 +43,5 @@ db=
 ,42:{name:"scout",loc:"Royal Botanic Gardens, Sydney",pr:9}
 ,43:{name:"aura",loc:"Bowral, Southern Highlands, NSW",pr:5}
 ,44:{name:"forever",loc:"Glebe Foreshore, Sydney",pr:1}
+,45:{name:"terminus",loc:"St. James' Station, Sydney",pr:25}
 }
