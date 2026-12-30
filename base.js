@@ -95,7 +95,7 @@ function ri(n){return Math.trunc(Math.random()*n)+1}
 // Calculate a random scale factor
 function rp(s){return 1+(s*1/Math.random())}
 // Calculate the time that the next background should be displayed
-function ds(){d.bnt=d.t+c.bnd+ri((d.mf+(d.bs.size<<10))*rp(c.bnv))}
+function ds(){d.bnt=d.ud>0?(d.bnt||d.t)+d.ud:d.t+c.bnd+ri((d.mf+(d.bs.size<<10))*rp(c.bnv))}
 
 // Randomly choose next background to display. If n is specified, limit choice to the first n entries in db
 function rb(n){if(d.bx||d.bu){return} // Don't do anything if animation in progress or background choice is forced
@@ -127,7 +127,10 @@ function rs() {
   document.body.style.zoom = Math.min(w/c.pw,h/c.ph)}
 
 // Get parameters from URL
-var u = Object.fromEntries(new URLSearchParams(window.location.search))
+var u = Object.fromEntries(new URLSearchParams(window.location.search));
+
+// Test if a URL parameter is falsy
+function tf(o){return ['false','0','off'].includes(o)}
 
 // Variable registry
 var d = {
@@ -149,10 +152,12 @@ var d = {
   // Initially, this is populated from URL parameters to force a specific background to be shown.
   // After first page load, this reverts to a true/false value to indicate whether a background is being forced.
   bu: Number(u.bg),
+
   // Hidden UI flags to globally hide the entire UI and to disable shuffle
-  ux: ['false','0','off'].includes(u.ui),
-  uc: ['false','0','off'].includes(u.shuffle),
-  ud: 0,
+  ux: tf(u.ui), uc: tf(u.shuffle),
+  // Hidden UI flags to override slideshow timing with either a custom delay or bpm/bar
+  ud: Number(u.delay) || (60000/Number(u.bpm)*(Number(u.bar)||4)),
+
   // Check if all photos have been seen
   get ba(){return d.bs.size==dm().length},
   // Permalink to the current photo
@@ -192,7 +197,7 @@ if(d.ep) {c.sv.splice(3,2);ui('pp',c.i.pp)} else {
   // Assign UI icons
   c.sv.forEach(j=>ui(j,c.i[j]));
   // Assign initial state for UI elements
-  es('n').opacity=0;es('c').opacity=1;sk('h')
+  es('n').opacity=0;es('c').opacity=1;sk('h');
   // Check if a forced background has been triggered
   if(d.bu>0 && d.bu<=dm().length){b(d.bu);d.bu=true} else {rb(c.ba);d.bu=false}}
   if(d.ux){k('pp');k('c');k('footer')}
